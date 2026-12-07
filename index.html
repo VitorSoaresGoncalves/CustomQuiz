@@ -13,7 +13,7 @@
 
   <main class="card">
     <header class="top">
-      <button class="brand" id="btn-home" title="Voltar ao início">Trivia <span>de Estudo</span></button>
+      <button class="brand" id="btn-home" title="Voltar ao início"><i class="logo">🧠</i>Trivia <span>de Estudo</span></button>
       <div class="stats" id="stats" hidden>
         <div class="stat"><b id="st-acertos">0</b><small>acertos</small></div>
         <div class="stat"><b id="st-erros">0</b><small>erros</small></div>
@@ -24,13 +24,39 @@
 
     <!-- INÍCIO -->
     <section id="s-home">
-      <h2>O que vamos estudar hoje?</h2>
-      <p class="lead" id="home-resumo"></p>
+      <div class="hero">
+        <p class="eyebrow" id="home-saudacao">Olá</p>
+        <h2>O que vamos estudar hoje?</h2>
+      </div>
+      <p class="sr" id="home-resumo"></p>
+
+      <div class="chips">
+        <div class="chip"><i>❓</i><div><b id="chip-q">0</b><small>questões</small></div></div>
+        <div class="chip"><i>🗂️</i><div><b id="chip-f">0</b><small>flashcards</small></div></div>
+        <div class="chip"><i>📚</i><div><b id="chip-m">0</b><small>matérias</small></div></div>
+      </div>
+
       <div class="home-grid">
-        <button class="tile" id="h-quiz"><b>🎯 Iniciar quiz</b><span>Escolha a matéria, os assuntos e quantas questões de cada</span></button>
-        <button class="tile" id="h-flash"><b>🗂️ Flashcards</b><span>Estude com cartões e veja onde precisa revisar</span></button>
-        <button class="tile" id="h-add"><b>➕ Adicionar questões / matérias</b><span>Cole a resposta da IA, gerencie o banco e faça backup</span></button>
-        <button class="tile" id="h-prompt"><b>📋 Copiar prompt para a IA</b><span>Pede questões já no formato certo, com revisão do gabarito</span></button>
+        <button class="tile big quiz" id="h-quiz">
+          <i class="ico">🎯</i>
+          <b>Iniciar quiz</b>
+          <span>Escolha a matéria, os assuntos e quantas questões de cada</span>
+          <em class="seta">→</em>
+        </button>
+        <button class="tile big flash" id="h-flash">
+          <i class="ico">🗂️</i>
+          <b>Flashcards</b>
+          <span>Vire os cartões e descubra onde precisa revisar</span>
+          <em class="seta">→</em>
+        </button>
+        <button class="tile mini add" id="h-add">
+          <i class="ico">➕</i>
+          <div><b>Adicionar questões</b><span>Cole a resposta da IA, gerencie e faça backup</span></div>
+        </button>
+        <button class="tile mini prompt" id="h-prompt">
+          <i class="ico">📋</i>
+          <div><b>Copiar prompt para a IA</b><span>Formato certo, com revisão do gabarito</span></div>
+        </button>
       </div>
       <p class="mini"><button class="link" id="h-prompt2">Personalizar o prompt (matéria, assunto, quantidade)</button></p>
       <div id="home-ultima" class="ultima" hidden></div>
@@ -130,8 +156,12 @@
   <datalist id="dl-materias"></datalist>
   <div id="toast" class="toast" hidden></div>
 
+  <!-- Biblioteca do Supabase (só é usada se você preencher o nuvem.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="prompts.js"></script>
   <script src="dados-iniciais.js"></script>
-  <script src="app.js"></script>
+  <script src="ui.js"></script>
+  <!-- o nuvem.js carrega o app.js sozinho, depois do login/sincronização -->
+  <script src="nuvem.js"></script>
 </body>
 </html>
