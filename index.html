@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trivia de Estudo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="aviso-storage" class="faixa" hidden>
+    O navegador bloqueou o armazenamento local: o que você adicionar só vale até fechar esta aba. Use a aba Backup para salvar um arquivo.
+  </div>
+
+  <main class="card">
+    <header class="top">
+      <button class="brand" id="btn-home" title="Voltar ao início">Trivia <span>de Estudo</span></button>
+      <div class="stats" id="stats" hidden>
+        <div class="stat"><b id="st-acertos">0</b><small>acertos</small></div>
+        <div class="stat"><b id="st-erros">0</b><small>erros</small></div>
+        <div class="stat"><b id="st-seq">0</b><small>sequência</small></div>
+        <div class="stat"><b id="st-perc">0%</b><small>aproveit.</small></div>
+      </div>
+    </header>
+
+    <!-- INÍCIO -->
+    <section id="s-home">
+      <h2>O que vamos estudar hoje?</h2>
+      <p class="lead" id="home-resumo"></p>
+      <div class="home-grid">
+        <button class="tile" id="h-quiz"><b>🎯 Iniciar quiz</b><span>Escolha a matéria, os assuntos e quantas questões de cada</span></button>
+        <button class="tile" id="h-flash"><b>🗂️ Flashcards</b><span>Estude com cartões e veja onde precisa revisar</span></button>
+        <button class="tile" id="h-add"><b>➕ Adicionar questões / matérias</b><span>Cole a resposta da IA, gerencie o banco e faça backup</span></button>
+        <button class="tile" id="h-prompt"><b>📋 Copiar prompt para a IA</b><span>Pede questões já no formato certo, com revisão do gabarito</span></button>
+      </div>
+      <p class="mini"><button class="link" id="h-prompt2">Personalizar o prompt (matéria, assunto, quantidade)</button></p>
+      <div id="home-ultima" class="ultima" hidden></div>
+    </section>
+
+    <!-- ESCOLHA DA MATÉRIA -->
+    <section id="s-escolha" hidden>
+      <h2 id="esc-titulo"></h2>
+      <p class="lead">Escolha a matéria.</p>
+      <div id="esc-lista" class="materias"></div>
+      <div class="linha-btn"><button class="btn" id="esc-voltar">← Início</button></div>
+    </section>
+
+    <!-- CONFIGURAÇÃO (assuntos e limites) -->
+    <section id="s-setup" hidden>
+      <h2 id="set-titulo" class="sub"></h2>
+      <p class="lead">Marque os assuntos e, se quiser, limite quantas questões entram de cada um.</p>
+      <div class="barra-ctl">
+        <button class="btn peq" id="set-todos">Marcar todos</button>
+        <button class="btn peq" id="set-nenhum">Desmarcar</button>
+        <label class="inline">Limite por assunto
+          <input type="number" min="1" id="set-lim" class="inp curto" placeholder="todas">
+        </label>
+        <button class="btn peq" id="set-aplicar">Aplicar a todos</button>
+      </div>
+      <div id="set-linhas" class="linhas"></div>
+      <label class="check"><input type="checkbox" id="set-emb" checked> Embaralhar a ordem</label>
+      <label class="check" id="set-emb-alt-box"><input type="checkbox" id="set-emb-alt"> Embaralhar as alternativas</label>
+      <p class="resumo" id="set-resumo"></p>
+      <div class="linha-btn">
+        <button class="btn" id="set-voltar">← Trocar matéria</button>
+        <button class="btn primario" id="set-iniciar">Começar</button>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="s-quiz" hidden>
+      <div class="progresso"><div id="barra"></div></div>
+      <div class="meta"><span id="meta-num"></span><span id="meta-topico" class="tag"></span></div>
+      <h2 id="pergunta" class="enunciado"></h2>
+      <div id="alternativas" class="alternativas"></div>
+      <div id="feedback" class="feedback" hidden>
+        <strong id="fb-titulo"></strong>
+        <p id="fb-texto"></p>
+        <details id="fb-passos" class="passos" hidden>
+          <summary>📝 Passo a passo</summary>
+          <ol id="fb-lista"></ol>
+        </details>
+      </div>
+      <div class="linha-btn">
+        <button class="btn primario" id="btn-proxima" hidden>Próxima →</button>
+      </div>
+    </section>
+
+    <!-- FLASHCARDS -->
+    <section id="s-flash" hidden>
+      <div class="progresso"><div id="fl-barra"></div></div>
+      <div class="meta"><span id="fl-num"></span><span id="fl-topico" class="tag"></span></div>
+      <div class="flipwrap">
+        <div class="flip" id="fl-card" tabindex="0" role="button" aria-label="Virar cartão">
+          <div class="face"><small>FRENTE — toque para virar</small><p id="fl-frente"></p></div>
+          <div class="face verso">
+            <small>VERSO</small><p id="fl-verso"></p>
+            <details id="fl-passos" class="passos" open hidden><summary>📝 Passo a passo</summary><ol id="fl-lista"></ol></details>
+          </div>
+        </div>
+      </div>
+      <div class="linha-btn centro" id="fl-acoes" hidden>
+        <button class="btn erro" id="fl-errei">✘ Errei / revisar</button>
+        <button class="btn certo" id="fl-sabia">✔ Sabia</button>
+      </div>
+      <p class="mini centro" id="fl-dica">Atalhos: espaço vira o cartão · ← errei · → sabia</p>
+    </section>
+
+    <!-- RESULTADO -->
+    <section id="s-result" hidden>
+      <div id="res-conteudo"></div>
+    </section>
+
+    <!-- ADICIONAR / GERENCIAR -->
+    <section id="s-add" hidden>
+      <h2>Adicionar e gerenciar</h2>
+      <div class="tabs" role="tablist">
+        <button class="tab ativo" data-tab="questoes">Questões</button>
+        <button class="tab" data-tab="flash">Flashcards</button>
+        <button class="tab" data-tab="gerenciar">Gerenciar</button>
+        <button class="tab" data-tab="backup">Backup</button>
+      </div>
+      <div id="pane-questoes" class="pane"></div>
+      <div id="pane-flash" class="pane" hidden></div>
+      <div id="pane-gerenciar" class="pane" hidden></div>
+      <div id="pane-backup" class="pane" hidden></div>
+      <div class="linha-btn"><button class="btn" id="add-voltar">← Início</button></div>
+    </section>
+  </main>
+
+  <datalist id="dl-materias"></datalist>
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="prompts.js"></script>
+  <script src="dados-iniciais.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
